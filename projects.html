@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Selected architectural projects.">
+    <title>Projects — STUDIO MUDUI</title>
+    <link rel="stylesheet" href="styles.css?v=30">
+  </head>
+  <body>
+    <header class="site-header">
+      <button class="wordmark menu-trigger" type="button" aria-expanded="false" aria-controls="site-nav">
+        STUDIO MUDUI
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">HOME</a>
+        <a class="active" href="projects.html">PROGETTI</a>
+        <a href="contacts.html">CONTATTI</a>
+      </nav>
+    </header>
+
+    <main class="projects-page">
+      <h1 class="visually-hidden">Progetti</h1>
+      <div class="project-list">
+        <article class="project-card">
+          <button class="project-image project-reds" type="button" data-project="0" aria-label="Open gallery for project 0018"></button>
+          <h2 class="project-number">0018</h2>
+        </article>
+        <article class="project-card">
+          <button class="project-image project-casa" type="button" data-project="1" aria-label="Open gallery for project 0520"></button>
+          <h2 class="project-number">0520</h2>
+        </article>
+        <article class="project-card">
+          <button class="project-image image-three" type="button" data-project="2" aria-label="Open gallery for project 0010"></button>
+          <h2 class="project-number">0010</h2>
+        </article>
+        <article class="project-card">
+          <button class="project-image image-four" type="button" data-project="3" aria-label="Open gallery for project 0009"></button>
+          <h2 class="project-number">0009</h2>
+        </article>
+      </div>
+    </main>
+
+    <dialog class="project-gallery" aria-label="Galleria immagini del progetto">
+      <button class="gallery-close" type="button" aria-label="Chiudi galleria">×</button>
+      <button class="gallery-arrow gallery-previous" type="button" aria-label="Previous image">
+        <svg viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="M12 3 4 12l8 9"></path></svg>
+      </button>
+      <div class="gallery-image-panel">
+        <div class="gallery-art" role="img" aria-label="" aria-hidden="true"></div>
+        <div class="gallery-art" role="img" aria-label="" aria-hidden="true"></div>
+      </div>
+      <button class="gallery-arrow gallery-next" type="button" aria-label="Next image">
+        <svg viewBox="0 0 16 24" aria-hidden="true" focusable="false"><path d="m4 3 8 9-8 9"></path></svg>
+      </button>
+    </dialog>
+
+    <script src="script.js?v=10"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A quiet architectural portfolio.">
+    <title>STUDIO MUDUI — Simple Portfolio</title>
+    <link rel="stylesheet" href="styles.css?v=22">
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <button class="wordmark menu-trigger" type="button" aria-expanded="false" aria-controls="site-nav">
+        STUDIO MUDUI
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">HOME</a>
+        <a href="projects.html">PROGETTI</a>
+        <a href="contacts.html">CONTATTI</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="home-gallery" aria-label="Featured architecture">
+        <figure class="gallery-slide is-active" data-caption="Red's Cafe">
+          <div class="architecture-image home-hero-image" role="img" aria-label="Red's Cafe"></div>
+        </figure>
+        <figure class="gallery-slide" data-caption="Quiet light">
+          <div class="architecture-image image-two" role="img" aria-label="Minimal stone interior with soft shadows"></div>
+        </figure>
+        <figure class="gallery-slide" data-caption="Home">
+          <div class="architecture-image image-three" role="img" aria-label="Minimal timber and stone house"></div>
+        </figure>
+        <button class="gallery-control previous" type="button" aria-label="Previous image"></button>
+        <button class="gallery-control next" type="button" aria-label="Next image"></button>
+        <p class="gallery-caption" aria-live="polite">Red's Cafe</p>
+      </section>
+    </main>
+
+    <script src="script.js?v=9"></script>
+  </body>
+</html>
