@@ -1,18 +1,26 @@
-const menuButton = document.querySelector(".menu-trigger");
-const siteNav = document.querySelector(".site-nav");
+const menuButtons = Array.from(document.querySelectorAll(".menu-trigger"));
 
-if (menuButton && siteNav) {
+menuButtons.forEach((menuButton) => {
+  const siteNav = document.getElementById(menuButton.getAttribute("aria-controls"));
+  if (!siteNav) return;
   const menuLinks = Array.from(siteNav.querySelectorAll("a"));
 
-  function closeMenu() {
+  function closeMenu(restoreFocus = true) {
     siteNav.classList.remove("is-open");
     document.body.classList.remove("menu-open");
     menuButton.setAttribute("aria-expanded", "false");
-    menuButton.focus();
+    if (restoreFocus) menuButton.focus();
   }
 
   menuButton.addEventListener("click", () => {
-    const isOpen = siteNav.classList.toggle("is-open");
+    const isOpen = !siteNav.classList.contains("is-open");
+    menuButtons.forEach((otherButton) => {
+      if (otherButton === menuButton) return;
+      const otherNav = document.getElementById(otherButton.getAttribute("aria-controls"));
+      otherNav?.classList.remove("is-open");
+      otherButton.setAttribute("aria-expanded", "false");
+    });
+    siteNav.classList.toggle("is-open", isOpen);
     document.body.classList.toggle("menu-open", isOpen);
     menuButton.setAttribute("aria-expanded", String(isOpen));
     if (isOpen) menuLinks[0].focus();
@@ -21,7 +29,7 @@ if (menuButton && siteNav) {
 
   document.addEventListener("click", (event) => {
     if (!menuButton.contains(event.target) && !siteNav.contains(event.target)) {
-      closeMenu();
+      closeMenu(false);
     }
   });
 
@@ -31,10 +39,12 @@ if (menuButton && siteNav) {
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
+      event.preventDefault();
+      event.stopPropagation();
       closeMenu();
     }
   });
-}
+});
 
 const slides = Array.from(document.querySelectorAll(".gallery-slide"));
 const previousButton = document.querySelector(".gallery-control.previous");
@@ -71,14 +81,72 @@ const projectGallery = document.querySelector(".project-gallery");
 if (projectGallery) {
   const projectButtons = Array.from(document.querySelectorAll(".project-image"));
   const galleryArts = Array.from(projectGallery.querySelectorAll(".gallery-art"));
+  const galleryImagePanel = projectGallery.querySelector(".gallery-image-panel");
   const galleryClose = projectGallery.querySelector(".gallery-close");
+  const galleryNav = projectGallery.querySelector("#gallery-site-nav");
   const galleryPrevious = projectGallery.querySelector(".gallery-previous");
   const galleryNext = projectGallery.querySelector(".gallery-next");
   const projects = [
-    { number: "0018", title: "Red's Cafe", location: "", images: ["reds-01", "reds-02", "reds-03", "reds-04", "reds-05"] },
-    { number: "0520", title: "Casa 0220", location: "", images: ["project-casa", "image-three", "image-four"] },
-    { number: "0010", title: "Project Three", location: "Location · 2024", images: ["image-three", "image-four", "image-one"] },
-    { number: "0009", title: "Project Four", location: "Location · 2023", images: ["image-four", "image-one", "image-two"] }
+    {
+      number: "0018",
+      title: "Project 0018",
+      images: [
+        "images/0018/0018_KEY01.jpg",
+        "images/0018/0018_KEY02.jpg",
+        "images/0018/0018_KEY03.jpg",
+        "images/0018/0018_KEY04.jpg",
+        "images/0018/0018_KEY05.jpg"
+      ],
+      wideImages: [4]
+    },
+    {
+      number: "0220",
+      title: "Project 0220",
+      images: [
+        "images/0220/01_CASA0220.jpg",
+        "images/0220/02_CASA0220.jpg",
+        "images/0220/03_CASA0220.jpg",
+        "images/0220/04_CASA0220.jpg",
+        "images/0220/05_CASA0220.jpg",
+        "images/0220/06_CASA0220.jpg"
+      ],
+      wideImages: []
+    },
+    {
+      number: "0520",
+      title: "Project 0520",
+      images: [
+        "images/0520/0520_KEY01.jpg",
+        "images/0520/0520_KEY02.jpg",
+        "images/0520/0520_KEY03.jpg",
+        "images/0520/0520_KEY04.jpg",
+        "images/0520/0520_KEY05.jpg",
+        "images/0520/0520_KEY06.jpg",
+        "images/0520/0520_KEY07.jpg",
+        "images/0520/0520_KEY08.jpg",
+        "images/0520/0520_KEY09.jpg"
+      ],
+      wideImages: []
+    },
+    {
+      number: "7022",
+      title: "Project 7022",
+      images: [
+        "images/7022/7022_KEY01.jpg",
+        "images/7022/7022_KEY02.jpg",
+        "images/7022/7022_KEY03.jpg",
+        "images/7022/7022_KEY04.jpg",
+        "images/7022/7022_KEY05.jpg",
+        "images/7022/7022_KEY06.jpg",
+        "images/7022/7022_KEY07.jpg",
+        "images/7022/7022_KEY08.jpg",
+        "images/7022/7022_KEY09.jpg",
+        "images/7022/7022_KEY10.jpg",
+        "images/7022/7022_KEY11.jpg",
+        "images/7022/7022_KEY12.jpg"
+      ],
+      wideImages: []
+    }
   ];
   let activeProject = 0;
   let activeImage = 0;
@@ -88,12 +156,15 @@ if (projectGallery) {
   let transitionId = 0;
   let transitionElement;
   let transitionHandler;
+  let galleryCloseTimeout;
   let previousTrigger;
 
   function updateProjectGallery() {
     const project = projects[activeProject];
     const galleryArt = galleryArts[activeLayer];
-    galleryArt.className = `gallery-art ${project.images[activeImage]} slide-${activeImage} is-current`;
+    const isWide = project.wideImages.includes(activeImage);
+    galleryArt.className = `gallery-art is-photo${isWide ? " is-wide" : ""} is-current`;
+    galleryArt.style.backgroundImage = `url("${project.images[activeImage]}")`;
     galleryArt.setAttribute("aria-label", `${project.title}, image ${activeImage + 1}`);
     galleryArt.setAttribute("aria-hidden", "false");
   }
@@ -111,6 +182,7 @@ if (projectGallery) {
     galleryArts.forEach((galleryArt) => {
       galleryArt.style.transition = "none";
       galleryArt.className = "gallery-art";
+      galleryArt.style.removeProperty("background-image");
       galleryArt.removeAttribute("aria-label");
       galleryArt.setAttribute("aria-hidden", "true");
       galleryArt.style.removeProperty("--slide-start");
@@ -133,7 +205,9 @@ if (projectGallery) {
     const outgoing = galleryArts[activeLayer];
     const incomingLayer = 1 - activeLayer;
     const incoming = galleryArts[incomingLayer];
-    incoming.className = `gallery-art ${project.images[nextImage]} slide-${nextImage} is-entering`;
+    const isWide = project.wideImages.includes(nextImage);
+    incoming.className = `gallery-art is-photo${isWide ? " is-wide" : ""} is-entering`;
+    incoming.style.backgroundImage = `url("${project.images[nextImage]}")`;
     incoming.setAttribute("aria-label", `${project.title}, image ${nextImage + 1}`);
     incoming.setAttribute("aria-hidden", "true");
     incoming.style.setProperty("--slide-start", direction > 0 ? "100%" : "-100%");
@@ -156,6 +230,7 @@ if (projectGallery) {
       if (currentTransitionId !== transitionId) return;
 
       outgoing.className = "gallery-art";
+      outgoing.style.removeProperty("background-image");
       outgoing.removeAttribute("aria-label");
       outgoing.style.removeProperty("--slide-end");
       incoming.style.removeProperty("--slide-start");
@@ -181,21 +256,73 @@ if (projectGallery) {
       previousTrigger = button;
       updateProjectGallery();
       document.body.classList.add("gallery-open");
+      projectGallery.classList.remove("is-closing", "is-visible");
       projectGallery.showModal();
+      void projectGallery.offsetWidth;
+      requestAnimationFrame(() => {
+        if (projectGallery.open) projectGallery.classList.add("is-visible");
+      });
     });
   });
 
-  galleryClose.addEventListener("click", () => projectGallery.close());
+  function closeProjectGallery() {
+    if (!projectGallery.open || projectGallery.classList.contains("is-closing")) return;
+    projectGallery.classList.remove("is-visible");
+    projectGallery.classList.add("is-closing");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      projectGallery.close();
+      return;
+    }
+    galleryCloseTimeout = window.setTimeout(() => {
+      projectGallery.close();
+    }, 260);
+  }
+
+  galleryClose.addEventListener("click", closeProjectGallery);
   galleryPrevious.addEventListener("click", () => showGalleryImage(-1));
   galleryNext.addEventListener("click", () => showGalleryImage(1));
 
+  let swipeStart;
+
+  galleryImagePanel.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return;
+    swipeStart = { x: event.clientX, y: event.clientY };
+  });
+
+  galleryImagePanel.addEventListener("pointerup", (event) => {
+    if (!swipeStart) return;
+    const deltaX = event.clientX - swipeStart.x;
+    const deltaY = event.clientY - swipeStart.y;
+    swipeStart = undefined;
+    if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    showGalleryImage(deltaX < 0 ? 1 : -1);
+  });
+
+  galleryImagePanel.addEventListener("pointercancel", () => {
+    swipeStart = undefined;
+  });
+
   projectGallery.addEventListener("close", () => {
+    window.clearTimeout(galleryCloseTimeout);
+    galleryCloseTimeout = undefined;
+    projectGallery.classList.remove("is-closing", "is-visible");
     resetGalleryMotion();
     document.body.classList.remove("gallery-open");
     previousTrigger?.focus();
   });
 
+  projectGallery.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeProjectGallery();
+  });
+
   projectGallery.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !galleryNav.classList.contains("is-open")) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeProjectGallery();
+      return;
+    }
     if (event.key === "ArrowLeft") showGalleryImage(-1);
     if (event.key === "ArrowRight") showGalleryImage(1);
   });

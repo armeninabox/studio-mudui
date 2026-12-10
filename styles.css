@@ -1,3 +1,43 @@
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-fade-out 180ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: page-fade-in 280ms ease both;
+}
+
+@keyframes page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("fonts/bodoni-moda-variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi Variable";
+  src: url("fonts/satoshi-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 :root {
   --header-height: 84px;
   --ink: #404040;
@@ -17,8 +57,10 @@ body {
 body {
   color: var(--ink);
   background: var(--paper);
-  font-family: "Univers Next Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Satoshi Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 13px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
   line-height: 1.35;
 }
 
@@ -70,11 +112,13 @@ a:hover {
   background: transparent;
   color: inherit;
   text-align: left;
-  font-family: inherit;
-  font-size: 21px;
-  letter-spacing: -0.02em;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   line-height: 1;
   width: fit-content;
+  font-optical-sizing: auto;
   cursor: pointer;
   transition: color 180ms ease;
 }
@@ -280,6 +324,16 @@ a:hover {
   letter-spacing: -0.03em;
 }
 
+@media (max-width: 700px) {
+  .project-list {
+    align-items: stretch;
+  }
+
+  .project-card {
+    width: 100%;
+  }
+}
+
 .project-image {
   display: block;
   width: 100%;
@@ -290,12 +344,20 @@ a:hover {
   transition: filter 200ms ease;
 }
 
-.project-reds {
-  background-image: url("images/05_REDS%20CAFE.png");
+.project-0018 {
+  background-image: url("images/0018/0018_KEY01.jpg");
 }
 
-.project-casa {
-  background-image: url("images/05_CASA0220.jpg");
+.project-0220 {
+  background-image: url("images/0220/01_CASA0220.jpg");
+}
+
+.project-0520 {
+  background-image: url("images/0520/0520_KEY01.jpg");
+}
+
+.project-7022 {
+  background-image: url("images/7022/7022_KEY01.jpg");
 }
 
 .project-image:hover {
@@ -317,6 +379,9 @@ a:hover {
   border: 0;
   padding: 0;
   overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 260ms ease, transform 260ms ease;
   color: var(--ink);
   background: #fff;
 }
@@ -325,8 +390,31 @@ a:hover {
   display: grid;
 }
 
+.project-gallery.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .project-gallery::backdrop {
   background: #fff;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.project-gallery.is-visible::backdrop {
+  opacity: 1;
+}
+
+.gallery-header {
+  position: absolute;
+  z-index: 4;
+  top: 24px;
+  left: 28px;
+}
+
+.gallery-menu-trigger {
+  position: relative;
+  z-index: 102;
 }
 
 .gallery-image-panel {
@@ -348,6 +436,15 @@ a:hover {
   transition: transform 420ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+.gallery-art.is-photo {
+  background-repeat: no-repeat;
+  background-size: auto var(--gallery-image-height);
+}
+
+.gallery-art.is-wide {
+  background-size: contain;
+}
+
 .gallery-art.is-entering {
   transform: translateX(var(--slide-start));
   transition: none;
@@ -361,56 +458,6 @@ a:hover {
 .gallery-art.is-leaving {
   z-index: 1;
   transform: translateX(var(--slide-end));
-}
-
-.gallery-art.slide-0 {
-  background-image: linear-gradient(110deg, transparent 0 54%, rgba(0, 0, 0, 0.12) 54.2% 63%, transparent 63.2%), linear-gradient(72deg, #eeeae2 0 38%, #cbc8bf 38.2% 66%, #f7f5ef 66.2%);
-}
-
-.gallery-art.slide-1 {
-  background-image: linear-gradient(14deg, transparent 0 49%, rgba(255, 255, 255, 0.68) 49.2% 59%, transparent 59.2%), linear-gradient(145deg, #a7a59e 0 44%, #dad7ce 44.2% 68%, #77796f 68.2%);
-}
-
-.gallery-art.slide-2 {
-  background-image: linear-gradient(90deg, #b6b2a7 0 18%, transparent 18.2%), linear-gradient(168deg, #d8d5cc 0 48%, #efede7 48.2% 62%, #9e9b91 62.2%);
-}
-
-.gallery-art.project-casa {
-  background-image: url("images/05_CASA0220.jpg");
-}
-
-.gallery-art.reds-01 {
-  background-image: url("images/01_REDS%20CAFE.jpg");
-}
-
-.gallery-art.reds-02 {
-  background-image: url("images/02_REDS%20CAFE.jpg");
-}
-
-.gallery-art.reds-03 {
-  background-image: url("images/03_REDS%20CAFE.jpg");
-}
-
-.gallery-art.reds-04 {
-  background-image: url("images/04_REDS%20CAFE.jpg");
-}
-
-.gallery-art.reds-05 {
-  background-image: url("images/05_REDS%20CAFE.png");
-}
-
-.gallery-art.project-casa,
-.gallery-art.reds-01,
-.gallery-art.reds-02,
-.gallery-art.reds-04,
-.gallery-art.reds-05 {
-  background-size: auto var(--gallery-image-height);
-  background-repeat: no-repeat;
-}
-
-.gallery-art.reds-03 {
-  background-size: contain;
-  background-repeat: no-repeat;
 }
 
 .gallery-arrow {
@@ -455,7 +502,7 @@ a:hover {
 
 .gallery-close {
   position: absolute;
-  z-index: 2;
+  z-index: 5;
   top: 20px;
   right: 24px;
   display: grid;
@@ -570,7 +617,7 @@ a:hover {
   }
 
   .wordmark {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .site-nav a {
@@ -602,35 +649,49 @@ a:hover {
   }
 
   .project-card {
-    width: min(90vw, calc(39.5vh - 55.3px));
+    width: 100%;
+  }
+
+  .gallery-header {
+    top: 18px;
+    left: 16px;
   }
 
   .project-gallery {
-    --gallery-image-height: min(74.8vh, 55.55vw);
-    grid-template-columns: 32px minmax(0, 83.6vw) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gallery-image-panel {
-    grid-column: 2;
-  }
-
-  .gallery-previous {
     grid-column: 1;
+    touch-action: pan-y;
   }
 
-  .gallery-next {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 44px;
-    grid-column: auto;
-    justify-items: end;
+  .gallery-art {
+    inset: 8vh 0;
+    background-position: center;
+  }
+
+  .gallery-art.is-photo {
+    background-size: cover;
+  }
+
+  .gallery-art.is-photo.is-wide {
+    background-size: contain;
+  }
+
+  .gallery-arrow {
+    display: none;
   }
 
   .gallery-close {
-    top: 12px;
-    right: 12px;
+    top: calc(8vh + 12px);
+    right: 16px;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  }
+
+  .gallery-close:hover {
+    color: #fff;
   }
 
   .contacts-page {
@@ -639,8 +700,15 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery-art {
-    transition-duration: 0.01ms;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  .gallery-art,
+  .project-gallery,
+  .project-gallery::backdrop {
+    transition: none;
   }
 
   .site-nav {
