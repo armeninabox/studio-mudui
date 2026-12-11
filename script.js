@@ -7,8 +7,12 @@ menuButtons.forEach((menuButton) => {
 
   function closeMenu(restoreFocus = true) {
     siteNav.classList.remove("is-open");
-    document.body.classList.remove("menu-open");
     menuButton.setAttribute("aria-expanded", "false");
+    const anotherMenuIsOpen = menuButtons.some((button) => {
+      const controlledNav = document.getElementById(button.getAttribute("aria-controls"));
+      return controlledNav?.classList.contains("is-open");
+    });
+    document.body.classList.toggle("menu-open", anotherMenuIsOpen);
     if (restoreFocus) menuButton.focus();
   }
 
@@ -91,31 +95,20 @@ if (projectGallery) {
       number: "0018",
       title: "Project 0018",
       images: [
+        "images/0018/PLAN_0018.jpg",
         "images/0018/0018_KEY01.jpg",
         "images/0018/0018_KEY02.jpg",
         "images/0018/0018_KEY03.jpg",
         "images/0018/0018_KEY04.jpg",
         "images/0018/0018_KEY05.jpg"
       ],
-      wideImages: [4]
-    },
-    {
-      number: "0220",
-      title: "Project 0220",
-      images: [
-        "images/0220/01_CASA0220.jpg",
-        "images/0220/02_CASA0220.jpg",
-        "images/0220/03_CASA0220.jpg",
-        "images/0220/04_CASA0220.jpg",
-        "images/0220/05_CASA0220.jpg",
-        "images/0220/06_CASA0220.jpg"
-      ],
-      wideImages: []
+      wideImages: [5]
     },
     {
       number: "0520",
       title: "Project 0520",
       images: [
+        "images/0520/PLAN_0520.jpg",
         "images/0520/0520_KEY01.jpg",
         "images/0520/0520_KEY02.jpg",
         "images/0520/0520_KEY03.jpg",
@@ -132,6 +125,7 @@ if (projectGallery) {
       number: "7022",
       title: "Project 7022",
       images: [
+        "images/7022/PLAN_7022.jpg",
         "images/7022/7022_KEY01.jpg",
         "images/7022/7022_KEY02.jpg",
         "images/7022/7022_KEY03.jpg",
