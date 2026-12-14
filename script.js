@@ -140,6 +140,28 @@ if (projectGallery) {
         "images/7022/7022_KEY12.jpg"
       ],
       wideImages: []
+    },
+    {
+      number: "6322",
+      title: "Project 6322",
+      images: [
+        "images/6322/PLAN_6322.jpg?v=2",
+        "images/6322/PLAN_6322_2.jpg?v=2",
+        "images/6322/6322_KEY01.jpg",
+        "images/6322/6322_KEY02.jpg",
+        "images/6322/6322_KEY03.jpg",
+        "images/6322/6322_KEY04.jpg",
+        "images/6322/6322_KEY05.jpg",
+        "images/6322/6322_KEY06.jpg",
+        "images/6322/6322_KEY07.jpg",
+        "images/6322/6322_KEY08.jpg",
+        "images/6322/6322_KEY09.jpg",
+        "images/6322/6322_KEY10.jpg",
+        "images/6322/6322_KEY11.jpg",
+        "images/6322/6322_KEY12.jpg",
+        "images/6322/6322_KEY13.jpg"
+      ],
+      wideImages: [0, 1]
     }
   ];
   let activeProject = 0;
