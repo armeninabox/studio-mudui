@@ -102,7 +102,7 @@ if (projectGallery) {
         "images/0018/0018_KEY04.jpg",
         "images/0018/0018_KEY05.jpg"
       ],
-      wideImages: [5]
+      wideImages: [0, 5]
     },
     {
       number: "0520",
@@ -119,7 +119,7 @@ if (projectGallery) {
         "images/0520/0520_KEY08.jpg",
         "images/0520/0520_KEY09.jpg"
       ],
-      wideImages: []
+      wideImages: [0]
     },
     {
       number: "7022",
@@ -139,7 +139,7 @@ if (projectGallery) {
         "images/7022/7022_KEY11.jpg",
         "images/7022/7022_KEY12.jpg"
       ],
-      wideImages: []
+      wideImages: [0]
     },
     {
       number: "6322",
