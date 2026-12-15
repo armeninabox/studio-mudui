@@ -53,8 +53,16 @@ menuButtons.forEach((menuButton) => {
 const slides = Array.from(document.querySelectorAll(".gallery-slide"));
 const previousButton = document.querySelector(".gallery-control.previous");
 const nextButton = document.querySelector(".gallery-control.next");
-const caption = document.querySelector(".gallery-caption");
 let currentSlide = 0;
+let slideTimer;
+const slideInterval = 5 * 60 * 1000;
+
+function scheduleNextSlide() {
+  window.clearTimeout(slideTimer);
+  if (slides.length > 1) {
+    slideTimer = window.setTimeout(() => showSlide(currentSlide + 1), slideInterval);
+  }
+}
 
 function showSlide(index) {
   if (!slides.length) return;
@@ -62,9 +70,7 @@ function showSlide(index) {
   slides.forEach((slide, slideIndex) => {
     slide.classList.toggle("is-active", slideIndex === currentSlide);
   });
-  if (caption) {
-    caption.textContent = slides[currentSlide].dataset.caption || "";
-  }
+  scheduleNextSlide();
 }
 
 if (previousButton) {
@@ -74,6 +80,8 @@ if (previousButton) {
 if (nextButton) {
   nextButton.addEventListener("click", () => showSlide(currentSlide + 1));
 }
+
+scheduleNextSlide();
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") showSlide(currentSlide - 1);
@@ -95,20 +103,20 @@ if (projectGallery) {
       number: "0018",
       title: "Project 0018",
       images: [
-        "images/0018/PLAN_0018.jpg",
         "images/0018/0018_KEY01.jpg",
         "images/0018/0018_KEY02.jpg",
         "images/0018/0018_KEY03.jpg",
         "images/0018/0018_KEY04.jpg",
-        "images/0018/0018_KEY05.jpg"
+        "images/0018/0018_KEY05.jpg",
+        "images/0018/PLAN_0018.jpg"
       ],
-      wideImages: [0, 5]
+      planImages: [5],
+      wideImages: [4]
     },
     {
       number: "0520",
       title: "Project 0520",
       images: [
-        "images/0520/PLAN_0520.jpg",
         "images/0520/0520_KEY01.jpg",
         "images/0520/0520_KEY02.jpg",
         "images/0520/0520_KEY03.jpg",
@@ -117,15 +125,16 @@ if (projectGallery) {
         "images/0520/0520_KEY06.jpg",
         "images/0520/0520_KEY07.jpg",
         "images/0520/0520_KEY08.jpg",
-        "images/0520/0520_KEY09.jpg"
+        "images/0520/0520_KEY09.jpg",
+        "images/0520/PLAN_0520.jpg"
       ],
-      wideImages: [0]
+      planImages: [9],
+      wideImages: []
     },
     {
       number: "7022",
       title: "Project 7022",
       images: [
-        "images/7022/PLAN_7022.jpg",
         "images/7022/7022_KEY01.jpg",
         "images/7022/7022_KEY02.jpg",
         "images/7022/7022_KEY03.jpg",
@@ -137,16 +146,16 @@ if (projectGallery) {
         "images/7022/7022_KEY09.jpg",
         "images/7022/7022_KEY10.jpg",
         "images/7022/7022_KEY11.jpg",
-        "images/7022/7022_KEY12.jpg"
+        "images/7022/7022_KEY12.jpg",
+        "images/7022/PLAN_7022.jpg"
       ],
-      wideImages: [0]
+      planImages: [12],
+      wideImages: []
     },
     {
       number: "6322",
       title: "Project 6322",
       images: [
-        "images/6322/PLAN_6322.jpg?v=2",
-        "images/6322/PLAN_6322_2.jpg?v=2",
         "images/6322/6322_KEY01.jpg",
         "images/6322/6322_KEY02.jpg",
         "images/6322/6322_KEY03.jpg",
@@ -159,9 +168,12 @@ if (projectGallery) {
         "images/6322/6322_KEY10.jpg",
         "images/6322/6322_KEY11.jpg",
         "images/6322/6322_KEY12.jpg",
-        "images/6322/6322_KEY13.jpg"
+        "images/6322/6322_KEY13.jpg",
+        "images/6322/PLAN_6322.jpg?v=2",
+        "images/6322/PLAN_6322_2.jpg?v=2"
       ],
-      wideImages: [0, 1]
+      planImages: [13, 14],
+      wideImages: [13, 14]
     }
   ];
   let activeProject = 0;
@@ -178,8 +190,9 @@ if (projectGallery) {
   function updateProjectGallery() {
     const project = projects[activeProject];
     const galleryArt = galleryArts[activeLayer];
+    const isPlan = project.planImages.includes(activeImage);
     const isWide = project.wideImages.includes(activeImage);
-    galleryArt.className = `gallery-art is-photo${isWide ? " is-wide" : ""} is-current`;
+    galleryArt.className = `gallery-art is-photo${isPlan ? " is-plan" : ""}${isWide ? " is-wide" : ""} is-current`;
     galleryArt.style.backgroundImage = `url("${project.images[activeImage]}")`;
     galleryArt.setAttribute("aria-label", `${project.title}, image ${activeImage + 1}`);
     galleryArt.setAttribute("aria-hidden", "false");
@@ -221,8 +234,9 @@ if (projectGallery) {
     const outgoing = galleryArts[activeLayer];
     const incomingLayer = 1 - activeLayer;
     const incoming = galleryArts[incomingLayer];
+    const isPlan = project.planImages.includes(nextImage);
     const isWide = project.wideImages.includes(nextImage);
-    incoming.className = `gallery-art is-photo${isWide ? " is-wide" : ""} is-entering`;
+    incoming.className = `gallery-art is-photo${isPlan ? " is-plan" : ""}${isWide ? " is-wide" : ""} is-entering`;
     incoming.style.backgroundImage = `url("${project.images[nextImage]}")`;
     incoming.setAttribute("aria-label", `${project.title}, image ${nextImage + 1}`);
     incoming.setAttribute("aria-hidden", "true");

@@ -217,32 +217,20 @@ a:hover {
   height: 100%;
 }
 
-.home-hero-image {
-  background-image: url("images/01_REDS%20CAFE.jpg");
+.home-project-0018 {
+  background-image: url("images/homepage/0018_KEY01.jpg");
 }
 
-.image-one {
-  background:
-    linear-gradient(110deg, transparent 0 58%, rgba(0, 0, 0, 0.12) 58.2% 64%, transparent 64.2%),
-    linear-gradient(72deg, #eeeae2 0 38%, #cbc8bf 38.2% 66%, #f7f5ef 66.2%);
+.home-project-0520 {
+  background-image: url("images/homepage/0520_KEY01.jpg");
 }
 
-.image-two {
-  background:
-    linear-gradient(14deg, transparent 0 52%, rgba(255, 255, 255, 0.72) 52.2% 62%, transparent 62.2%),
-    linear-gradient(145deg, #a7a59e 0 44%, #dad7ce 44.2% 68%, #77796f 68.2%);
+.home-project-6322 {
+  background-image: url("images/homepage/6322_KEY01.jpg");
 }
 
-.image-three {
-  background:
-    linear-gradient(90deg, #b6b2a7 0 18%, transparent 18.2%),
-    linear-gradient(168deg, #d8d5cc 0 48%, #efede7 48.2% 62%, #9e9b91 62.2%);
-}
-
-.image-four {
-  background:
-    linear-gradient(45deg, transparent 0 50%, rgba(255, 255, 255, 0.7) 50.2% 58%, transparent 58.2%),
-    linear-gradient(135deg, #8e9188 0 34%, #c8c5bc 34.2% 68%, #e7e4dc 68.2%);
+.home-project-7022 {
+  background-image: url("images/homepage/7022_KEY01.jpg");
 }
 
 .gallery-control {
@@ -253,28 +241,15 @@ a:hover {
   width: 50%;
   border: 0;
   background: transparent;
-  cursor: pointer;
+  cursor: default;
 }
 
 .gallery-control.previous {
   left: 0;
-  cursor: w-resize;
 }
 
 .gallery-control.next {
   right: 0;
-  cursor: e-resize;
-}
-
-.gallery-caption {
-  position: absolute;
-  z-index: 6;
-  left: 28px;
-  bottom: 18px;
-  margin: 0;
-  color: #fff;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-  pointer-events: none;
 }
 
 .projects-page {
@@ -526,12 +501,12 @@ a:hover {
 .contacts-page {
   min-height: calc(100vh - var(--header-height));
   margin: 0;
-  padding: 90px 20px 60px;
+  padding: 40px 20px 60px;
   font-size: 14px;
 }
 
 .contacts-page h1 {
-  margin: 0 0 109px;
+  margin: 0 0 24px;
   font-size: 14px;
   font-weight: normal;
   line-height: 1.35;
@@ -631,10 +606,6 @@ a:hover {
     padding: 32px;
   }
 
-  .gallery-caption {
-    left: 16px;
-  }
-
   .projects-page {
     padding: 24px 16px 60px;
   }
@@ -645,7 +616,7 @@ a:hover {
 
   .contacts-page {
     min-height: calc(100vh - var(--header-height));
-    padding: 126px 20px 60px;
+    padding: 40px 20px 60px;
   }
 
   .project-card {
@@ -676,6 +647,10 @@ a:hover {
   }
 
   .gallery-art.is-photo.is-wide {
+    background-size: contain;
+  }
+
+  .gallery-art.is-photo.is-plan {
     background-size: contain;
   }
 
