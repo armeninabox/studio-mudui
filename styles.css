@@ -113,7 +113,7 @@ a:hover {
   color: inherit;
   text-align: left;
   font-family: "Bodoni Moda", Georgia, serif;
-  font-size: 15.84px;
+  font-size: 20.04px;
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -127,6 +127,11 @@ a:hover {
   color: #737373;
 }
 
+.home-page .wordmark,
+.home-page .wordmark:hover {
+  color: #737373;
+}
+
 .site-nav {
   position: fixed;
   z-index: 100;
@@ -136,7 +141,7 @@ a:hover {
   align-items: flex-start;
   justify-content: flex-start;
   gap: 4px;
-  padding: 58px 28px 32px;
+  padding: 74px 28px 32px;
   background: #fff;
   color: var(--ink);
   line-height: 1;
@@ -156,7 +161,8 @@ a:hover {
 }
 
 .site-nav a {
-  font-size: 10.24px;
+  font-size: 12.95px;
+  letter-spacing: 0.04em;
   line-height: 1;
 }
 
@@ -294,8 +300,9 @@ a:hover {
 
 .project-number {
   margin: 4px 0 0;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
-  font-weight: normal;
+  font-weight: 400;
   letter-spacing: -0.03em;
 }
 
@@ -592,18 +599,17 @@ a:hover {
   }
 
   .wordmark {
-    font-size: 12.96px;
+    font-size: 16.39px;
   }
 
   .site-nav a {
-    font-size: 10.24px;
+    font-size: 12.95px;
   }
 
   .site-nav {
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 32px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 74px 16px 32px;
   }
 
   .projects-page {
