@@ -224,19 +224,19 @@ a:hover {
 }
 
 .home-project-0018 {
-  background-image: url("images/homepage/0018_KEY01.jpg");
+  background-image: url("images/homepage/HOME_DESK_01.jpg");
 }
 
 .home-project-0520 {
-  background-image: url("images/homepage/0520_KEY01.jpg");
+  background-image: url("images/homepage/HOME_DESK_02.jpg");
 }
 
 .home-project-6322 {
-  background-image: url("images/homepage/6322_KEY01.jpg");
+  background-image: url("images/homepage/HOME_DESK_03.jpg");
 }
 
 .home-project-7022 {
-  background-image: url("images/homepage/7022_KEY01.jpg");
+  background-image: url("images/homepage/HOME_DESK_04.jpg");
 }
 
 .gallery-control {
@@ -623,6 +623,22 @@ a:hover {
   .contacts-page {
     min-height: calc(100vh - var(--header-height));
     padding: 40px 20px 60px;
+  }
+
+  .home-project-0018 {
+    background-image: url("images/homepage/HOME_MOBILE_01.jpg?v=2");
+  }
+
+  .home-project-0520 {
+    background-image: url("images/homepage/HOME_MOBILE_02.jpg");
+  }
+
+  .home-project-6322 {
+    background-image: url("images/homepage/HOME_MOBILE_03.jpg");
+  }
+
+  .home-project-7022 {
+    background-image: url("images/homepage/HOME_MOBILE_04.jpg");
   }
 
   .project-card {
