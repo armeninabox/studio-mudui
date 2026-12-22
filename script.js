@@ -1,5 +1,11 @@
 const menuButtons = Array.from(document.querySelectorAll(".menu-trigger"));
 
+function updateGalleryMenuState() {
+  const projectGallery = document.querySelector(".project-gallery");
+  if (!projectGallery) return;
+  projectGallery.classList.toggle("menu-open", Boolean(projectGallery.querySelector(".site-nav.is-open")));
+}
+
 menuButtons.forEach((menuButton) => {
   const siteNav = document.getElementById(menuButton.getAttribute("aria-controls"));
   if (!siteNav) return;
@@ -13,6 +19,7 @@ menuButtons.forEach((menuButton) => {
       return controlledNav?.classList.contains("is-open");
     });
     document.body.classList.toggle("menu-open", anotherMenuIsOpen);
+    updateGalleryMenuState();
     if (restoreFocus) menuButton.focus();
   }
 
@@ -27,6 +34,7 @@ menuButtons.forEach((menuButton) => {
     siteNav.classList.toggle("is-open", isOpen);
     document.body.classList.toggle("menu-open", isOpen);
     menuButton.setAttribute("aria-expanded", String(isOpen));
+    updateGalleryMenuState();
     if (isOpen) menuLinks[0].focus();
     else menuButton.focus();
   });
@@ -108,7 +116,7 @@ if (projectGallery) {
         "images/0018/0018_KEY03.jpg",
         "images/0018/0018_KEY04.jpg",
         "images/0018/0018_KEY05.jpg",
-        "images/0018/PLAN_0018.jpg"
+        "images/0018/PLAN_0018.jpg?v=2"
       ],
       planImages: [5],
       wideImages: [4]
@@ -126,7 +134,7 @@ if (projectGallery) {
         "images/0520/0520_KEY07.jpg",
         "images/0520/0520_KEY08.jpg",
         "images/0520/0520_KEY09.jpg",
-        "images/0520/PLAN_0520.jpg"
+        "images/0520/PLAN_0520.jpg?v=2"
       ],
       planImages: [9],
       wideImages: []
@@ -147,7 +155,7 @@ if (projectGallery) {
         "images/7022/7022_KEY10.jpg",
         "images/7022/7022_KEY11.jpg",
         "images/7022/7022_KEY12.jpg",
-        "images/7022/PLAN_7022.jpg"
+        "images/7022/PLAN_7022.jpg?v=2"
       ],
       planImages: [12],
       wideImages: []
@@ -169,11 +177,10 @@ if (projectGallery) {
         "images/6322/6322_KEY11.jpg",
         "images/6322/6322_KEY12.jpg",
         "images/6322/6322_KEY13.jpg",
-        "images/6322/PLAN_6322.jpg?v=2",
-        "images/6322/PLAN_6322_2.jpg?v=2"
+        "images/6322/PLAN_6322.jpg?v=3"
       ],
-      planImages: [13, 14],
-      wideImages: [13, 14]
+      planImages: [13],
+      wideImages: [13]
     }
   ];
   let activeProject = 0;

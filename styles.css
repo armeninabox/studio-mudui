@@ -120,16 +120,15 @@ a:hover {
   width: fit-content;
   font-optical-sizing: auto;
   cursor: pointer;
-  transition: color 180ms ease;
+  transition: none;
 }
 
-.wordmark:hover {
+.home-page .wordmark {
   color: #737373;
 }
 
-.home-page .wordmark,
-.home-page .wordmark:hover {
-  color: #737373;
+body.menu-open.home-page .wordmark {
+  color: var(--ink);
 }
 
 .site-nav {
@@ -140,7 +139,7 @@ a:hover {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: 4px;
+  gap: 10px;
   padding: 74px 28px 32px;
   background: #fff;
   color: var(--ink);
@@ -501,6 +500,11 @@ a:hover {
   cursor: pointer;
 }
 
+.project-gallery.menu-open .gallery-close {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .gallery-close:hover {
   color: #737373;
 }
@@ -683,12 +687,12 @@ a:hover {
   .gallery-close {
     top: calc(8vh + 12px);
     right: 16px;
-    color: #fff;
+    color: #737373;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   }
 
   .gallery-close:hover {
-    color: #fff;
+    color: #737373;
   }
 
   .contacts-page {
