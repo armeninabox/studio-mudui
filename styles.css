@@ -24,7 +24,8 @@
 
 @font-face {
   font-family: "Bodoni Moda";
-  src: url("fonts/bodoni-moda-variable.ttf") format("truetype");
+  src: url("fonts/bodoni-moda-variable-webfont.woff2") format("woff2"),
+       url("fonts/bodoni-moda-variable.ttf") format("truetype");
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
@@ -54,6 +55,10 @@ body {
   min-height: 100%;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   color: var(--ink);
   background: var(--paper);
@@ -62,6 +67,11 @@ body {
   font-weight: 300;
   letter-spacing: -0.01em;
   line-height: 1.35;
+  transition: opacity 280ms ease;
+}
+
+html.font-loading body {
+  opacity: 0;
 }
 
 body.menu-open {
@@ -113,14 +123,13 @@ a:hover {
   color: inherit;
   text-align: left;
   font-family: "Bodoni Moda", Georgia, serif;
-  font-size: 20.04px;
+  font-size: 22.044px;
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1;
   width: fit-content;
   font-optical-sizing: auto;
   cursor: pointer;
-  transition: none;
 }
 
 .home-page .wordmark {
@@ -139,8 +148,8 @@ body.menu-open.home-page .wordmark {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: 10px;
-  padding: 74px 28px 32px;
+  gap: 7px;
+  padding: 90px 28px 32px;
   background: #fff;
   color: var(--ink);
   line-height: 1;
@@ -226,10 +235,6 @@ body.menu-open.home-page .wordmark {
   background-image: url("images/homepage/HOME_DESK_01.jpg");
 }
 
-.home-project-0520 {
-  background-image: url("images/homepage/HOME_DESK_02.jpg");
-}
-
 .home-project-6322 {
   background-image: url("images/homepage/HOME_DESK_03.jpg");
 }
@@ -258,8 +263,7 @@ body.menu-open.home-page .wordmark {
 }
 
 .projects-page {
-  max-width: 1440px;
-  margin: 0 auto;
+  margin: 0;
   padding: 5px 48px 80px 28px;
 }
 
@@ -292,32 +296,111 @@ body.menu-open.home-page .wordmark {
 
 .project-card {
   display: flex;
-  flex-direction: column;
-  width: min(48vw, calc(39.5vh - 61.62px));
-  max-width: 100%;
+  align-items: flex-start;
+  gap: clamp(24px, 5vw, 88px);
+  width: 100%;
+  max-width: none;
+}
+
+.project-credits {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-credits dl {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.project-credits dl > div {
+  display: flex;
+}
+
+.project-credits dt,
+.project-credits dd {
+  margin: 0;
+}
+
+.project-credits dd::before {
+  content: "_";
+  margin-left: 0.25em;
 }
 
 .project-number {
-  margin: 4px 0 0;
+  margin: 0 0 4px;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   font-weight: 400;
   letter-spacing: -0.03em;
 }
 
-@media (max-width: 700px) {
+.project-divider {
+  margin: 0 0 8px;
+}
+
+@media (min-width: 701px) {
   .project-list {
-    align-items: stretch;
+    gap: 0;
   }
 
   .project-card {
+    min-height: calc(80vh - var(--header-height));
+  }
+
+  .project-image {
+    flex: 0 0 min(80vw, 49vh);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1024px),
+       (min-width: 701px) and (any-pointer: coarse) {
+  .project-list {
+    gap: 24px;
+  }
+
+  .wordmark {
+    font-size: 26.45px;
+  }
+
+  .site-nav a {
+    font-size: 15.54px;
+  }
+
+  .project-card {
+    min-height: 0;
+  }
+
+  .project-image {
+    flex-basis: min(35.35vw, 54.75vh);
+  }
+}
+
+@media (max-width: 700px) {
+  .project-list {
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .project-card {
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
+    min-height: 0;
+  }
+
+  .project-image {
+    order: -1;
+    flex: none;
   }
 }
 
 .project-image {
   display: block;
   width: 100%;
+  flex-shrink: 0;
   aspect-ratio: 0.79;
   border: 0;
   padding: 0;
@@ -509,10 +592,59 @@ body.menu-open.home-page .wordmark {
   color: #737373;
 }
 
+@media (min-width: 701px) and (max-width: 1024px),
+       (min-width: 701px) and (any-pointer: coarse) {
+  .project-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    transition: opacity 260ms ease;
+    transform: none;
+  }
+
+  .project-gallery.is-visible {
+    transform: none;
+  }
+
+  .gallery-header {
+    top: 24px;
+    left: 28px;
+  }
+
+  .gallery-image-panel {
+    grid-column: 1;
+    touch-action: pan-y;
+  }
+
+  .gallery-art {
+    inset: max(8vh, 64px) 0 8vh;
+    background-position: center;
+  }
+
+  .gallery-art.is-photo {
+    background-size: cover;
+  }
+
+  .gallery-art.is-photo.is-wide,
+  .gallery-art.is-photo.is-plan {
+    background-size: contain;
+  }
+
+  .gallery-arrow {
+    display: none;
+  }
+
+  .gallery-close {
+    top: max(8vh, 64px);
+    right: 24px;
+    font-size: 38.4px;
+    color: #737373;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  }
+}
+
 .contacts-page {
   min-height: calc(100vh - var(--header-height));
   margin: 0;
-  padding: 40px 20px 60px;
+  padding: 40px 28px 60px;
   font-size: 14px;
 }
 
@@ -575,14 +707,6 @@ body.menu-open.home-page .wordmark {
   margin-top: 16px;
 }
 
-.contact-team h2 {
-  margin-bottom: 23px;
-}
-
-.contact-team h2:last-of-type {
-  margin-bottom: 20px;
-}
-
 .contact-team p {
   margin: 0;
   line-height: 1.35;
@@ -603,7 +727,7 @@ body.menu-open.home-page .wordmark {
   }
 
   .wordmark {
-    font-size: 16.39px;
+    font-size: 18.029px;
   }
 
   .site-nav a {
@@ -613,7 +737,7 @@ body.menu-open.home-page .wordmark {
   .site-nav {
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 74px 16px 32px;
+    padding: 90px 16px 32px;
   }
 
   .projects-page {
@@ -626,15 +750,11 @@ body.menu-open.home-page .wordmark {
 
   .contacts-page {
     min-height: calc(100vh - var(--header-height));
-    padding: 40px 20px 60px;
+    padding: 40px 16px 60px;
   }
 
   .home-project-0018 {
     background-image: url("images/homepage/HOME_MOBILE_01.jpg?v=2");
-  }
-
-  .home-project-0520 {
-    background-image: url("images/homepage/HOME_MOBILE_02.jpg");
   }
 
   .home-project-6322 {
@@ -664,7 +784,7 @@ body.menu-open.home-page .wordmark {
   }
 
   .gallery-art {
-    inset: 8vh 0;
+    inset: max(8vh, 56px) 0 8vh;
     background-position: center;
   }
 
@@ -685,8 +805,9 @@ body.menu-open.home-page .wordmark {
   }
 
   .gallery-close {
-    top: calc(8vh + 12px);
-    right: 16px;
+    top: max(8vh, 56px);
+    right: 12px;
+    font-size: 38.4px;
     color: #737373;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   }
@@ -700,6 +821,19 @@ body.menu-open.home-page .wordmark {
   }
 }
 
+@media (orientation: landscape) and (max-width: 700px),
+       (orientation: landscape) and (min-width: 701px) and (max-width: 1024px),
+       (orientation: landscape) and (min-width: 701px) and (any-pointer: coarse) {
+  .gallery-art {
+    background-position: left center;
+  }
+
+  .gallery-art.is-photo {
+    background-size: contain;
+  }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
@@ -708,7 +842,8 @@ body.menu-open.home-page .wordmark {
 
   .gallery-art,
   .project-gallery,
-  .project-gallery::backdrop {
+  .project-gallery::backdrop,
+  body {
     transition: none;
   }
 

@@ -1,3 +1,22 @@
+const wordmarkFontPromise = document.fonts?.load('500 22px "Bodoni Moda"');
+
+if (wordmarkFontPromise) {
+  wordmarkFontPromise.then(
+    (loadedFonts) => {
+      if (loadedFonts.length === 0) {
+        console.error("Bodoni Moda did not load; using the fallback font.");
+      }
+      document.documentElement.classList.remove("font-loading");
+    },
+    (error) => {
+      console.error("Unable to load Bodoni Moda.", error);
+      document.documentElement.classList.remove("font-loading");
+    }
+  );
+} else {
+  document.documentElement.classList.remove("font-loading");
+}
+
 const menuButtons = Array.from(document.querySelectorAll(".menu-trigger"));
 
 function updateGalleryMenuState() {
@@ -116,7 +135,7 @@ if (projectGallery) {
         "images/0018/0018_KEY03.jpg",
         "images/0018/0018_KEY04.jpg",
         "images/0018/0018_KEY05.jpg",
-        "images/0018/PLAN_0018.jpg?v=2"
+        "images/0018/PLAN_0018.jpg?v=3"
       ],
       planImages: [5],
       wideImages: [4]
@@ -134,7 +153,7 @@ if (projectGallery) {
         "images/0520/0520_KEY07.jpg",
         "images/0520/0520_KEY08.jpg",
         "images/0520/0520_KEY09.jpg",
-        "images/0520/PLAN_0520.jpg?v=2"
+        "images/0520/PLAN_0520.jpg?v=3"
       ],
       planImages: [9],
       wideImages: []
@@ -155,7 +174,7 @@ if (projectGallery) {
         "images/7022/7022_KEY10.jpg",
         "images/7022/7022_KEY11.jpg",
         "images/7022/7022_KEY12.jpg",
-        "images/7022/PLAN_7022.jpg?v=2"
+        "images/7022/PLAN_7022.jpg?v=3"
       ],
       planImages: [12],
       wideImages: []
@@ -177,7 +196,7 @@ if (projectGallery) {
         "images/6322/6322_KEY11.jpg",
         "images/6322/6322_KEY12.jpg",
         "images/6322/6322_KEY13.jpg",
-        "images/6322/PLAN_6322.jpg?v=3"
+        "images/6322/PLAN_6322.jpg?v=4"
       ],
       planImages: [13],
       wideImages: [13]
