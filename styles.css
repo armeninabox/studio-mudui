@@ -221,11 +221,15 @@ body.menu-open.home-page .wordmark {
   align-items: center;
   gap: 4px 18px;
   padding: 9px 28px;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.9);
-  font-size: 11px;
+  color: #737373;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  font-size: 9.9px;
   line-height: 1.4;
-  backdrop-filter: blur(8px);
+}
+
+.site-footer a:hover {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .home-gallery {
@@ -742,6 +746,7 @@ body.menu-open.home-page .wordmark {
     padding: 8px 16px;
     justify-content: center;
     text-align: center;
+    font-size: 8.91px;
   }
 
   .wordmark {
